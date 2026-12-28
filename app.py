@@ -37,6 +37,7 @@ def clip():
                 return jsonify({'error': 'Video upload karo ya link paste karo'}), 400
             opts = {'format': 'best[height<=720][ext=mp4]/best[height<=720]',
                     'outtmpl': video, 'quiet': True}
+                        opts['extractor_args'] = {'youtube': {'player_client': ['android', 'ios', 'tv']}}
             with yt_dlp.YoutubeDL(opts) as ydl:
                 ydl.download([url])
         clips = make_clips(video, job)
